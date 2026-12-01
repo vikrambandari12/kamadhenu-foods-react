@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Kamadhenu Foods — Official Menu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lato:wght@400;700&display=swap" rel="stylesheet"/>
+
+<style>
+:root {
+  --gold: #d4820a;
+  --bg: #2d1200;
+  --bg2: #3b1a00;
+  --cream: #f5d8b0;
+  --pale: #f5d070;
+  --text: #f5d8b0;
+  --muted: #c07a28;
+  --whatsapp: #25d366;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lato', sans-serif;
+}
+
+/* ================= HEADER ================= */
+header {
+  background: linear-gradient(180deg, #5a2000 0%, #2e1200 100%);
+  border-bottom: 3px solid var(--gold);
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.header-om {
+  font-size: 20px;
+  color: var(--gold);
+  opacity: 0.7;
+  letter-spacing: 5px;
+  margin-bottom: 10px;
+}
+
+/* 🔥 BRAND ALIGNMENT FIX */
+.brand {
+  display: flex;
+  flex-direction: column;   /* 🔥 STACK (logo top, text bottom) */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+
+  font-family: 'Playfair Display', serif;
+  color: var(--pale);
+}
+
+/* LOGO */
+.logo {
+  height: 120px;
+  width: auto;
+  object-fit: contain;
+}
+
+/* TEXT */
+.brand-text {
+  font-size: clamp(28px, 6vw, 48px);
+  line-height: 1.2;
+}
+
+/* BIG K */
+.big-k {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* TAGLINE */
+.tagline {
+  font-style: italic;
+  color: var(--cream);
+  font-size: 14px;
+  margin-top: 8px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .logo {
+    height: 90px;
+  }
+
+  .brand-text {
+    font-size: 26px;
+  }
+
+  .tagline {
+    font-size: 13px;
+  }
+}
+/* ================= CTA ================= */
+.cta-bar {
+  background: #1a5c2a;
+  padding: 14px;
+  text-align: center;
+  border-bottom: 2px solid var(--whatsapp);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.cta-bar a {
+  background: var(--whatsapp);
+  color: #000;
+  font-weight: 800;
+  padding: 12px 30px;
+  border-radius: 50px;
+  text-decoration: none;
+}
+
+/* ================= MAIN ================= */
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 15px 50px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px;
+  text-align: center;
+  margin: 40px 0 20px;
+  padding: 12px;
+  background: linear-gradient(135deg, #c07020, #8b4a00);
+  border-radius: 8px;
+  color: #fff;
+}
+
+/* ================= MENU ================= */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 15px;
+}
+
+.menu-card {
+  background: linear-gradient(135deg, #4a2000, #2e0e00);
+  border-radius: 12px;
+  padding: 15px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.menu-card:hover {
+  transform: translateY(-3px);
+  border: 1px solid var(--gold);
+}
+
+.card-body {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.img-box {
+  width: 85px;
+  height: 85px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid var(--gold);
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px;
+  color: var(--pale);
+}
+
+.price {
+  color: #ffffff;   /* pure white */
+  font-weight: 800;
+  display: block;
+  margin: 2px 0;
+  font-size: 15px;
+}
+
+.desc {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.order-btn {
+  margin-top: 10px;
+  text-align: center;
+  border: 1px solid var(--whatsapp);
+  padding: 8px;
+  border-radius: 6px;
+  color: var(--whatsapp);
+  font-size: 12px;
+}
+
+.menu-card:hover .order-btn {
+  background: var(--whatsapp);
+  color: #000;
+}
+.bulk-note {
+  text-align: center;
+  margin-top: 50px;
+  font-size: 20px;
+  color: var(--pale);
+  font-weight: 1000;
+}
+
+/* ================= FOOTER ================= */
+footer {
+  text-align: center;
+  padding: 30px;
+  color: var(--muted);
+}
+</style>
+</head>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const phoneNumber = "919908400685";
+
+  document.querySelectorAll(".menu-card").forEach(card => {
+    card.addEventListener("click", function (e) {
+      e.preventDefault();
+
+      const item = this.getAttribute("data-item");
+
+      const message = `Hi 👋,
+I would like to place an order for *${item}*.
+
+Please confirm availability and details.
+
+Thank you 🙏`;
+
+      const url = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
+
+      window.open(url, "_blank");
+    });
+  });
+
+});
+</script>
+<body>
+
+<header>
+  <div class="header-om">ॐ ❈ 卐</div>
+
+<h1 class="brand">
+  <img src="kamadhenu_snacks/kamadenu-bg-less.png" class="logo">
+
+  <span class="brand-text">
+    <span class="big-k">K</span>amadhenu Foods
+  </span>
+</h1>
+
+  <p class="tagline">"Pure Homemade Sweets, Snacks & Pickles"</p>
+</header>
+
+<div class="cta-bar">
+  <a href="https://wa.me/919908400685?text=Hi%20%F0%9F%91%8B,%20I%20would%20like%20to%20place%20an%20order.%20Please%20share%20the%20menu%20and%20availability.%20Thank%20you%20%F0%9F%99%8F">
+    💬 Message Us to Order
+  </a>
+</div>
+
+<main>
+  <div class="section-title">🍬 Traditional Sweets</div>
+  <div class="menu-grid">
+    <a href="#" class="menu-card" data-item="Besan Laddu (650/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/besan laddu.jpg" ></div>
+        <div class="info">
+          <span class="name">Besan Laddu</span>
+          <span class="price">650/- kg</span>
+          <p class="desc">Rich, melt-in-mouth goodness with roasted gram aroma</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+     <a href="#" class="menu-card" data-item="Dry Fruit Laddu (1500/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/dry fruit laddu.jpg"></div>
+        <div class="info">
+          <span class="name">Dry Fruit Laddu</span>
+          <span class="price">1500/- kg</span>
+          <p class="desc">Power-packed bites of nutty indulgence</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Sesame Laddu (600/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/sesame laddu.jpg"></div>
+        <div class="info">
+          <span class="name">Sesame Laddu</span>
+          <span class="price">600/- kg</span>
+          <p class="desc">Jaggery-coated crunch with a healthy twist</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Boondi Laddu (600/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/boondi laddu.jpg"></div>
+        <div class="info">
+          <span class="name">Boondi Laddu</span>
+          <span class="price">600/- kg</span>
+          <p class="desc">Juicy, syrup-soaked pearls of celebration</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Garijalu (80/- 6 pcs)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/garijalu.jpg"></div>
+        <div class="info">
+          <span class="name">Garijalu</span>
+          <span class="price">80/- 6 pcs</span>
+          <p class="desc">Rich mixture of grated coconut, rava & sugar</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Murmura Laddu (80/- 12 pcs)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/mumura laddu.jpg"></div>
+        <div class="info">
+          <span class="name">Murmura Laddu</span>
+          <span class="price">80/- 12 pcs</span>
+          <p class="desc">Crunchy puffed rice laddu</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Shankarpali (450/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/shankarpali.jpg"></div>
+        <div class="info">
+          <span class="name">Shankarpali</span>
+          <span class="price">450/- kg</span>
+          <p class="desc">Sweet crispy diamond bites</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+  </div>
+
+  <div class="section-title">🌀 Crunchy Snacks</div>
+  <div class="menu-grid">
+    <a href="#" class="menu-card" data-item="Murukkulu (500/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/murkulu.jpg"></div>
+        <div class="info">
+          <span class="name">Murukkulu</span>
+          <span class="price">500/- kg</span>
+          <p class="desc">Crunchy rice spirals</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+   <a href="#" class="menu-card" data-item="Namakpara (400/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/namakpara.jpg"></div>
+        <div class="info">
+          <span class="name">Namakpara</span>
+          <span class="price">400/- kg</span>
+          <p class="desc">Salted crispy diamond bites</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Appalu (400/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/Appalu.jpg"></div>
+        <div class="info">
+          <span class="name">Appalu</span>
+          <span class="price">400/- kg</span>
+          <p class="desc">Traditional south Indian rice flour snacks</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+   <a href="#" class="menu-card" data-item="Sev Namkeen (400/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/Sev Namkeen.jpeg"></div>
+        <div class="info">
+          <span class="name">Sev Namkeen</span>
+          <span class="price">400/- kg</span>
+          <p class="desc">Indian snack food made from gram flour</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+   <a href="#" class="menu-card" data-item="Karampusa (500/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/Karampusa.jpg"></div>
+        <div class="info">
+          <span class="name">Karampusa</span>
+          <span class="price">500/- kg</span>
+          <p class="desc">Crunchy and flavorful snacks</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+  </div>
+
+  <div class="section-title">🥒 Homemade Pickles</div>
+  <div class="menu-grid">
+    <a href="#" class="menu-card" data-item="Tamato Pickle (400/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/tamato pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Tomato pickle</span>
+          <span class="price">400/- kg</span>
+          <p class="desc">Tangy & spiced</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Mango (500/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/mango pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Mango pickle</span>
+          <span class="price">500/- kg</span>
+          <p class="desc">Sour & spicy</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <div class="menu-card unavailable">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/lemon pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Lemon pickle</span>
+          <span class="price">Currently Unavailable</span>
+          <p class="desc">Tangy & spicy</p>
+        </div>
+      </div>
+      <div class="order-btn">OUT OF STOCK</div>
+    </div>
+    <a href="#" class="menu-card" data-item="Pandu Mirapakaya Pickle (450/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/pandu mirapakaya pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Pandu mirapakaya pickle</span>
+          <span class="price">450/- kg</span>
+          <p class="desc">Spicy & vibrant red chili pickle</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Chicken Pickle (bone) (1000/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/bone chicken pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Chicken pickle (bone)</span>
+          <span class="price">1000/- kg</span>
+          <p class="desc">Tanginess & spicy</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+   <a href="#" class="menu-card" data-item="Chicken Pickle (boneless) (1300/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/chicken pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Chicken pickle (boneless)</span>
+          <span class="price">1300/- kg</span>
+          <p class="desc">Tanginess & spicy</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Egg Pickle (700/- kg)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/egg pickle.jpg"></div>
+        <div class="info">
+          <span class="name">Egg pickle</span>
+          <span class="price">700/- kg</span>
+          <p class="desc">Tangy, salty & spicy</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+  </div>
+
+  <div class="section-title">🌿 Spice Powders (Podi)</div>
+  <div class="menu-grid">
+  <a href="#" class="menu-card" data-item="Ellipaya Karam Podi (100/- 200g)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/ellipaya karam podi.jpg"></div>
+        <div class="info">
+          <span class="name">Ellipaya karam podi</span>
+          <span class="price">100/- 200g</span>
+          <p class="desc">Spicy & pungent</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Nuvvula Karam Podi (100/- 100g)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/nuvulu karam podi.jpg"></div>
+        <div class="info">
+          <span class="name">Nuvvula karam podi</span>
+          <span class="price">100/- 100g</span>
+          <p class="desc">Spicy & pungent</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Kaivepaku Podi (100/- 200g)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/karvepaku podi.jpg"></div>
+        <div class="info">
+          <span class="name">Karivepaku podi</span>
+          <span class="price">100/- 200g</span>
+          <p class="desc">Made of curry leaves & spices</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Kobari Karam Podi (100/- 200g)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/kobari karam podi.jpg"></div>
+        <div class="info">
+          <span class="name">Kobari karam podi</span>
+          <span class="price">100/- 200g</span>
+          <p class="desc">Spicy & pungent</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+    <a href="#" class="menu-card" data-item="Flaxseed Podi (150/- 200g)">
+      <div class="card-body">
+        <div class="img-box"><img src="kamadhenu_snacks/flaxseed podi.jpg"></div>
+        <div class="info">
+          <span class="name">Flaxseed podi</span>
+          <span class="price">150/- 200g</span>
+          <p class="desc">Made of roasted flaxseeds & spices</p>
+        </div>
+      </div>
+      <div class="order-btn">ORDER ON WHATSAPP</div>
+    </a>
+  </div>
+</main>
+<div class="cta-bar">
+  <a href="https://wa.me/919908400685?text=Hi%20%F0%9F%91%8B,%20I%20would%20like%20to%20place%20an%20order.%20Please%20share%20the%20menu%20and%20availability.%20Thank%20you%20%F0%9F%99%8F">
+    💬 Message Us to Order
+  </a>
+</div>
+<p class="bulk-note">📦 Bulk orders are also accepted</p>
+<footer>
+  <p>© 2026 Kamadhenu Foods • Pure • Traditional • Homemade ❤️</p>
+</footer>
+
+</body>
+</html>
