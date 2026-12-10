@@ -27,8 +27,8 @@ export default function MenuCard({ item }) {
 
   return (
     <div
-      className={`group relative flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#3a1802] to-[#250d00] border border-brand-border/80 hover:border-brand-gold/80 transition-all duration-300 shadow-lg hover:shadow-card-lift overflow-hidden ${
-        !item.isAvailable ? 'opacity-70 grayscale-[30%]' : ''
+      className={`group relative flex flex-col justify-between rounded-2xl bg-gradient-to-b from-[#3a1802] to-[#250d00] border border-brand-border/80 hover:border-brand-gold/90 hover:-translate-y-1 transition-all duration-300 shadow-lg hover:shadow-gold-glow overflow-hidden ${
+        !item.isAvailable ? 'opacity-70 grayscale-[30%] hover:translate-y-0' : ''
       }`}
     >
       {/* Top Media & Badges */}
@@ -36,6 +36,8 @@ export default function MenuCard({ item }) {
         <img
           src={item.image}
           alt={item.name}
+          loading="lazy"
+          decoding="async"
           className="w-full h-full object-cover transform transition-transform duration-500 group-hover:scale-105"
           onError={(e) => {
             e.target.src = '/kamadhenu_snacks/kamadenu-bg-less.png';

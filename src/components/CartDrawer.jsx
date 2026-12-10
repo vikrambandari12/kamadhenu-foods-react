@@ -47,11 +47,11 @@ export default function CartDrawer() {
         className="absolute inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
       ></div>
 
-      <div className="fixed inset-y-0 right-0 max-w-full flex pl-10">
+      <div className="fixed inset-y-0 right-0 max-w-full flex pl-4 sm:pl-10">
         <div className="w-screen max-w-md bg-gradient-to-b from-[#2a1101] via-[#1f0b00] to-[#160700] border-l border-brand-gold/40 shadow-2xl flex flex-col text-brand-cream">
           
           {/* Header */}
-          <div className="p-4 sm:p-5 border-b border-brand-border/60 flex items-center justify-between bg-brand-dark/60">
+          <div className="px-4 py-3.5 sm:px-5 sm:py-4 border-b border-brand-border/60 flex items-center justify-between bg-brand-dark/60 shrink-0">
             <div className="flex items-center gap-2.5">
               <div className="w-9 h-9 rounded-xl bg-brand-gold/20 flex items-center justify-center text-brand-gold">
                 <ShoppingBag className="w-5 h-5" />
@@ -72,6 +72,7 @@ export default function CartDrawer() {
                   onClick={clearCart}
                   className="text-xs text-zinc-400 hover:text-red-400 p-1.5 transition"
                   title="Clear Cart"
+                  aria-label="Clear Cart"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -79,6 +80,7 @@ export default function CartDrawer() {
               <button
                 onClick={() => setIsCartOpen(false)}
                 className="w-8 h-8 rounded-full bg-brand-card hover:bg-brand-cardHover flex items-center justify-center text-brand-cream/80 hover:text-white transition"
+                aria-label="Close Cart"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -86,7 +88,7 @@ export default function CartDrawer() {
           </div>
 
           {/* Cart Content */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-5">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4">
             {cart.length === 0 ? (
               <div className="text-center py-16 space-y-4">
                 <div className="w-20 h-20 mx-auto rounded-full bg-brand-card flex items-center justify-center border border-brand-border">
@@ -110,7 +112,7 @@ export default function CartDrawer() {
             ) : (
               <>
                 {/* Free Sample Progress Bar */}
-                <div className="p-3.5 rounded-2xl bg-brand-dark/90 border border-brand-gold/30 shadow-inner">
+                <div className="p-3 rounded-2xl bg-brand-dark/90 border border-brand-gold/30 shadow-inner">
                   <div className="flex items-center justify-between text-xs mb-1.5">
                     <span className="font-bold flex items-center gap-1.5 text-brand-goldLight">
                       <Gift className="w-4 h-4 text-brand-gold" />
@@ -128,62 +130,15 @@ export default function CartDrawer() {
                   </div>
                 </div>
 
-                {/* Free Sample Picker (If eligible or preview) */}
-                <div className="p-3.5 rounded-2xl bg-amber-950/30 border border-brand-gold/40">
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-xs font-bold text-brand-goldLight flex items-center gap-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
-                      Select 1 Complimentary Free Sample (₹0)
-                    </span>
-                  </div>
-
-                  {!isEligibleForFreeSample && (
-                    <p className="text-[11px] text-brand-muted mb-2">
-                      Reach ₹499 in your cart to activate your chosen sample with your order!
-                    </p>
-                  )}
-
-                  <div className="space-y-1.5">
-                    {FREE_SAMPLES.map((sample) => {
-                      const isSelected = selectedSample === `${sample.name} (${sample.weight})`;
-                      return (
-                        <label
-                          key={sample.id}
-                          className={`flex items-center justify-between p-2 rounded-xl text-xs cursor-pointer border transition ${
-                            isSelected
-                              ? 'bg-brand-gold/20 border-brand-gold text-brand-goldLight font-bold'
-                              : 'bg-brand-dark/50 border-brand-border/40 text-brand-cream/80 hover:bg-brand-card'
-                          }`}
-                        >
-                          <div className="flex items-center gap-2">
-                            <input
-                              type="radio"
-                              name="freeSample"
-                              checked={isSelected}
-                              onChange={() =>
-                                setSelectedSample(`${sample.name} (${sample.weight})`)
-                              }
-                              className="accent-brand-gold w-3.5 h-3.5"
-                            />
-                            <span>{sample.name}</span>
-                            <span className="text-[10px] text-brand-muted">({sample.weight})</span>
-                          </div>
-                          <span className="text-[10px] text-emerald-400 font-bold">FREE</span>
-                        </label>
-                      );
-                    })}
-                  </div>
-                </div>
-
                 {/* Cart Items List */}
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-muted">
                     Order Items:
                   </div>
                   {cart.map((item) => (
                     <div
                       key={item.key}
-                      className="flex items-center gap-3 p-3 rounded-2xl bg-brand-dark/70 border border-brand-border/60 hover:border-brand-gold/40 transition"
+                      className="flex items-center gap-3 p-2.5 rounded-2xl bg-brand-dark/70 border border-brand-border/60 hover:border-brand-gold/40 transition"
                     >
                       <img
                         src={item.image}
@@ -201,7 +156,7 @@ export default function CartDrawer() {
                         <div className="text-xs text-brand-goldLight mt-0.5">
                           {item.variantLabel} • ₹{item.price} each
                         </div>
-                        <div className="text-xs font-extrabold text-white mt-1">
+                        <div className="text-xs font-extrabold text-white mt-0.5">
                           ₹{item.price * item.quantity}
                         </div>
                       </div>
@@ -211,6 +166,7 @@ export default function CartDrawer() {
                         <button
                           onClick={() => updateQuantity(item.key, -1)}
                           className="w-6 h-6 flex items-center justify-center rounded-lg bg-brand-dark text-brand-gold hover:text-white transition"
+                          aria-label={`Decrease quantity of ${item.name}`}
                         >
                           <Minus className="w-3 h-3" />
                         </button>
@@ -220,6 +176,7 @@ export default function CartDrawer() {
                         <button
                           onClick={() => updateQuantity(item.key, 1)}
                           className="w-6 h-6 flex items-center justify-center rounded-lg bg-brand-gold text-brand-dark font-bold hover:bg-amber-600 transition"
+                          aria-label={`Increase quantity of ${item.name}`}
                         >
                           <Plus className="w-3 h-3" />
                         </button>
@@ -228,20 +185,82 @@ export default function CartDrawer() {
                   ))}
                 </div>
 
+                {/* Free Sample Picker */}
+                <div className="p-3 rounded-2xl bg-amber-950/30 border border-brand-gold/40">
+                  <div className="flex items-center justify-between mb-2">
+                    <span className="text-xs font-bold text-brand-goldLight flex items-center gap-1.5">
+                      <Sparkles className="w-3.5 h-3.5 text-brand-gold" />
+                      Select 1 Complimentary Free Sample (₹0)
+                    </span>
+                  </div>
+
+                  {!isEligibleForFreeSample && (
+                    <p className="text-[11px] text-brand-muted mb-2">
+                      Reach ₹499 in your cart to activate your chosen sample with your order!
+                    </p>
+                  )}
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                    {FREE_SAMPLES.map((sample) => {
+                      const isSelected = selectedSample === `${sample.name} (${sample.weight})`;
+                      return (
+                        <label
+                          key={sample.id}
+                          className={`flex items-center justify-between gap-1.5 p-2 rounded-xl text-xs cursor-pointer border transition ${
+                            isSelected
+                              ? 'bg-brand-gold/20 border-brand-gold text-brand-goldLight font-bold'
+                              : 'bg-brand-dark/50 border-brand-border/40 text-brand-cream/80 hover:bg-brand-card'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <input
+                              type="radio"
+                              name="freeSample"
+                              checked={isSelected}
+                              onChange={() =>
+                                setSelectedSample(`${sample.name} (${sample.weight})`)
+                              }
+                              className="accent-brand-gold w-3.5 h-3.5 shrink-0"
+                            />
+                            <div className="truncate">
+                              <span className="block truncate">{sample.name}</span>
+                              <span className="block text-[10px] text-brand-muted font-normal">
+                                {sample.weight}
+                              </span>
+                            </div>
+                          </div>
+                          <span className="text-[10px] text-emerald-400 font-bold shrink-0">FREE</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 {/* Customer Details Form */}
-                <div className="p-4 rounded-2xl bg-brand-dark/80 border border-brand-border/60 space-y-3">
+                <div className="p-3.5 rounded-2xl bg-brand-dark/80 border border-brand-border/60 space-y-2.5">
                   <div className="text-xs font-bold uppercase tracking-wider text-brand-muted flex items-center gap-1.5">
                     <span>Delivery Address Details (Optional)</span>
                   </div>
-                  <input
-                    type="text"
-                    value={customerInfo.name}
-                    onChange={(e) =>
-                      setCustomerInfo({ ...customerInfo, name: e.target.value })
-                    }
-                    placeholder="Your Name (e.g. Sravanthi)"
-                    className="w-full px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-xs text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:border-brand-gold"
-                  />
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={customerInfo.name}
+                      onChange={(e) =>
+                        setCustomerInfo({ ...customerInfo, name: e.target.value })
+                      }
+                      placeholder="Your Name (e.g. Sravanthi)"
+                      className="w-full px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-xs text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:border-brand-gold"
+                    />
+                    <input
+                      type="text"
+                      value={customerInfo.pincode}
+                      onChange={(e) =>
+                        setCustomerInfo({ ...customerInfo, pincode: e.target.value })
+                      }
+                      placeholder="Pincode (e.g. 500081)"
+                      className="w-full px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-xs text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:border-brand-gold"
+                    />
+                  </div>
                   <input
                     type="text"
                     value={customerInfo.address}
@@ -251,15 +270,6 @@ export default function CartDrawer() {
                     placeholder="Delivery Street Address / City"
                     className="w-full px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-xs text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:border-brand-gold"
                   />
-                  <input
-                    type="text"
-                    value={customerInfo.pincode}
-                    onChange={(e) =>
-                      setCustomerInfo({ ...customerInfo, pincode: e.target.value })
-                    }
-                    placeholder="Pincode (e.g. 500081)"
-                    className="w-full px-3 py-2 rounded-xl bg-brand-card border border-brand-border text-xs text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:border-brand-gold"
-                  />
                 </div>
               </>
             )}
@@ -267,7 +277,7 @@ export default function CartDrawer() {
 
           {/* Footer Checkout Bar */}
           {cart.length > 0 && (
-            <div className="p-4 sm:p-5 border-t border-brand-border/60 bg-brand-dark/95 space-y-3">
+            <div className="px-4 py-3.5 sm:px-5 sm:py-4 border-t border-brand-border/60 bg-brand-dark/95 space-y-2.5 shrink-0">
               <div className="space-y-1.5 text-xs">
                 <div className="flex justify-between text-brand-muted">
                   <span>Subtotal ({totalItemsCount} items)</span>

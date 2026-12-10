@@ -7,6 +7,7 @@ import SearchAndFilters from './components/SearchAndFilters';
 import MenuCard from './components/MenuCard';
 import CartDrawer from './components/CartDrawer';
 import FloatingCartButton from './components/FloatingCartButton';
+import ChatWidget from './components/ChatWidget';
 import ReviewsSection from './components/ReviewsSection';
 import Footer from './components/Footer';
 import { MENU_ITEMS, CATEGORIES } from './data/menuData';
@@ -45,7 +46,7 @@ function MenuApp() {
   const shouldGroup = activeCategory === 'all' && !searchQuery.trim() && !vegOnly;
 
   return (
-    <div className="min-h-screen bg-brand-bg text-brand-cream flex flex-col">
+    <div className="min-h-[100dvh] bg-brand-bg text-brand-cream flex flex-col">
       <Header />
       <TrustBar />
       <FreeSampleBanner />
@@ -119,8 +120,9 @@ function MenuApp() {
       <ReviewsSection />
       <Footer />
 
-      {/* Cart Drawer & Floating Cart Mobile Pill */}
+      {/* Cart Drawer, AI Assistant & Floating Cart Mobile Pill */}
       <CartDrawer />
+      <ChatWidget />
       <FloatingCartButton />
     </div>
   );

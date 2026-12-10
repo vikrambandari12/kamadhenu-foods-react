@@ -1,14 +1,6 @@
 import React from 'react';
-import { Search, X, Sparkles, Candy, Cookie, UtensilsCrossed, Flame } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import { CATEGORIES } from '../data/menuData';
-
-const iconMap = {
-  Sparkles: Sparkles,
-  Candy: Candy,
-  Cookie: Cookie,
-  UtensilsCrossed: UtensilsCrossed,
-  Flame: Flame,
-};
 
 export default function SearchAndFilters({
   searchQuery,
@@ -62,20 +54,18 @@ export default function SearchAndFilters({
       {/* Category Tabs */}
       <div className="flex items-center gap-2 overflow-x-auto pb-2 mt-4 scrollbar-none">
         {CATEGORIES.map((cat) => {
-          const Icon = iconMap[cat.icon] || Sparkles;
           const isActive = activeCategory === cat.id;
 
           return (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
+              className={`flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition-all duration-200 ${
                 isActive
                   ? 'bg-gradient-to-r from-brand-gold to-amber-600 text-brand-dark shadow-gold-glow scale-[1.02]'
                   : 'bg-brand-card/70 hover:bg-brand-card text-brand-cream/80 hover:text-brand-cream border border-brand-border/60'
               }`}
             >
-              <Icon className="w-4 h-4" />
               <span>{cat.label}</span>
             </button>
           );

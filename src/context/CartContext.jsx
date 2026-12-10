@@ -29,6 +29,7 @@ export function CartProvider({ children }) {
   });
 
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [isChatOpen, setIsChatOpen] = useState(false);
 
   useEffect(() => {
     try {
@@ -161,6 +162,8 @@ export function CartProvider({ children }) {
         setCustomerInfo,
         isCartOpen,
         setIsCartOpen,
+        isChatOpen,
+        setIsChatOpen,
         totalAmount,
         totalItemsCount,
         isEligibleForFreeSample,

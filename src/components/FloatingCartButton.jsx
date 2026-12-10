@@ -8,22 +8,22 @@ export default function FloatingCartButton() {
 
   if (totalItemsCount === 0) {
     return (
-      <aside aria-label="Quick WhatsApp order" className="fixed bottom-4 right-4 z-40 md:hidden">
+      <aside aria-label="Quick WhatsApp order" className="fixed bottom-4 left-4 z-40 md:hidden pb-[env(safe-area-inset-bottom)]">
         <a
           href={`https://wa.me/${PHONE_NUMBER}?text=Hi%20%F0%9F%91%8B,%20I%20would%20like%20to%20inquire%20about%20Kamadhenu%20Foods%20menu%20and%20place%20an%20order.`}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center gap-2 px-4 py-3 rounded-full bg-[#25d366] text-black font-extrabold text-xs shadow-xl active:scale-95"
+          className="flex items-center gap-2 px-4 py-3 min-h-[46px] rounded-full bg-[#25d366] text-black font-extrabold text-xs shadow-xl active:scale-95 transition"
         >
           <MessageCircle className="w-5 h-5 fill-black" />
-          <span>Chat on WhatsApp</span>
+          <span>WhatsApp Order</span>
         </a>
       </aside>
     );
   }
 
   return (
-    <aside aria-label="Cart summary" className="fixed bottom-4 inset-x-4 z-40 md:hidden">
+    <aside aria-label="Cart summary" className="fixed bottom-3 inset-x-3 z-40 md:hidden pb-[env(safe-area-inset-bottom)]">
       <button
         onClick={() => setIsCartOpen(true)}
         className="w-full flex items-center justify-between px-5 py-3.5 rounded-2xl bg-gradient-to-r from-brand-gold via-amber-500 to-brand-gold text-brand-dark font-black text-sm shadow-[0_4px_25px_rgba(212,130,10,0.55)] border border-amber-300/40 active:scale-[0.98] transition"
