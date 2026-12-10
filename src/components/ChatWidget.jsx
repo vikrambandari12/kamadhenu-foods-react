@@ -131,28 +131,30 @@ export default function ChatWidget() {
       });
 
       const data = await response.json();
-      const assistantText =
-        data?.reply ||
-        'Sorry, I could not reach the Kamadhenu kitchen desk right now. Please try again!';
+      if (!response.ok || !data?.reply) {
+        throw new Error(data?.error || 'Gemini AI did not return a response.');
+      }
 
       setMessages((prev) => [
         ...prev,
         {
           id: `assistant-${Date.now()}`,
           role: 'assistant',
-          text: assistantText,
+          text: data.reply,
+          model: data.model,
+          source: data.source,
           suggestedActions: Array.isArray(data?.suggestedActions)
             ? data.suggestedActions
             : [],
         },
       ]);
-    } catch {
+    } catch (err) {
       setMessages((prev) => [
         ...prev,
         {
           id: `assistant-${Date.now()}`,
           role: 'assistant',
-          text: 'Connection issue while checking Kamadhenu live stock. Please try again in a moment!',
+          text: `Unable to reach Gemini AI right now (${err.message || 'network error'}). Please try again in a moment!`,
           suggestedActions: [],
         },
       ]);
@@ -242,7 +244,7 @@ export default function ChatWidget() {
                     </span>
                   </div>
                   <p className="text-[11px] text-brand-cream/70">
-                    Prices, stock & quantity calculator
+                    Powered by Gemini AI • Live Stock & Prices
                   </p>
                 </div>
               </div>
@@ -311,6 +313,12 @@ export default function ChatWidget() {
                         }`}
                       >
                         <FormattedMessage text={msg.text} />
+                        {!isUser && msg.source === 'gemini' && (
+                          <div className="mt-1.5 pt-1 border-t border-brand-border/30 flex items-center gap-1 text-[10px] text-brand-muted">
+                            <Sparkles className="w-2.5 h-2.5 text-brand-gold" />
+                            <span>Gemini AI{msg.model ? ` (${msg.model})` : ''}</span>
+                          </div>
+                        )}
                       </div>
                     </div>
 

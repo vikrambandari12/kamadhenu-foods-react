@@ -1,9 +1,34 @@
+import tls from 'node:tls';
+import dns from 'node:dns';
 import {
   UNAVAILABLE_REPLY,
   analyzeUserQuery,
   buildGeminiSystemInstruction,
-  buildDeterministicFallbackReply,
 } from '../src/utils/kamadhenuAiLogic.js';
+
+let networkInitialized = false;
+function ensureNodeNetworkSetup() {
+  if (networkInitialized) return;
+  networkInitialized = true;
+  try {
+    dns.setDefaultResultOrder('ipv4first');
+  } catch {
+    // ignore
+  }
+  try {
+    if (
+      typeof tls.getCACertificates === 'function' &&
+      typeof tls.setDefaultCACertificates === 'function'
+    ) {
+      tls.setDefaultCACertificates([
+        ...tls.getCACertificates('default'),
+        ...tls.getCACertificates('system'),
+      ]);
+    }
+  } catch (err) {
+    console.warn('Could not load system CA certificates:', err.message);
+  }
+}
 
 export async function handleKamadhenuChat({
   message,
@@ -12,6 +37,8 @@ export async function handleKamadhenuChat({
   apiKey = process.env.GEMINI_API_KEY,
   model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite',
 }) {
+  ensureNodeNetworkSetup();
+
   const cleanMessage = typeof message === 'string' ? message.trim().slice(0, 1000) : '';
   if (!cleanMessage) {
     return {
@@ -20,30 +47,17 @@ export async function handleKamadhenuChat({
     };
   }
 
-  const analysis = analyzeUserQuery(cleanMessage, cart);
-
-  // Strict Rule 4 enforcement: unavailable items never receive alternative suggestions
-  if (analysis.shortCircuitReply) {
-    return {
-      status: 200,
-      body: {
-        reply: analysis.shortCircuitReply,
-        suggestedActions: [],
-        source: 'catalog_guard',
-      },
-    };
-  }
-
   if (!apiKey) {
     return {
-      status: 200,
+      status: 500,
       body: {
-        reply: buildDeterministicFallbackReply(cleanMessage, analysis),
-        suggestedActions: analysis.suggestedActions,
-        source: 'local_fallback',
+        error: 'GEMINI_API_KEY is not configured on the server.',
+        source: 'missing_api_key',
       },
     };
   }
+
+  const analysis = analyzeUserQuery(cleanMessage, cart);
 
   const sanitizedHistory = Array.isArray(history)
     ? history
@@ -70,40 +84,60 @@ export async function handleKamadhenuChat({
     model
   )}:generateContent?key=${encodeURIComponent(apiKey)}`;
 
+  const payload = JSON.stringify({
+    systemInstruction: {
+      parts: [{ text: buildGeminiSystemInstruction(analysis) }],
+    },
+    contents,
+    generationConfig: {
+      temperature: 0.1,
+      topP: 0.8,
+      maxOutputTokens: 500,
+    },
+  });
+
+  const retryableStatuses = new Set([429, 500, 502, 503, 504]);
+  const maxAttempts = 3;
+
   try {
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
+    let response = null;
+    let lastErrText = '';
 
-    const response = await fetch(endpoint, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      signal: controller.signal,
-      body: JSON.stringify({
-        systemInstruction: {
-          parts: [{ text: buildGeminiSystemInstruction(analysis) }],
-        },
-        contents,
-        generationConfig: {
-          temperature: 0.1,
-          topP: 0.8,
-          maxOutputTokens: 450,
-        },
-      }),
-    });
+    for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 25000);
 
-    clearTimeout(timeout);
+      try {
+        response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: payload,
+        });
+      } catch (fetchErr) {
+        clearTimeout(timeout);
+        if (attempt === maxAttempts) throw fetchErr;
+        await new Promise((r) => setTimeout(r, attempt * 500));
+        continue;
+      }
 
-    if (!response.ok) {
-      const errText = await response.text().catch(() => '');
-      console.error('Gemini API error:', response.status, errText.slice(0, 300));
-      return {
-        status: 200,
-        body: {
-          reply: buildDeterministicFallbackReply(cleanMessage, analysis),
-          suggestedActions: analysis.suggestedActions,
-          source: 'fallback_on_api_error',
-        },
-      };
+      clearTimeout(timeout);
+
+      if (response.ok) break;
+
+      lastErrText = await response.text().catch(() => '');
+      if (!retryableStatuses.has(response.status) || attempt === maxAttempts) {
+        console.error('Gemini API error:', response.status, lastErrText.slice(0, 300));
+        return {
+          status: 502,
+          body: {
+            error: `Gemini API returned ${response.status}. Please try again in a moment.`,
+            source: 'gemini_api_error',
+          },
+        };
+      }
+
+      await new Promise((r) => setTimeout(r, attempt * 500));
     }
 
     const data = await response.json();
@@ -115,41 +149,41 @@ export async function handleKamadhenuChat({
 
     if (!rawReply) {
       return {
-        status: 200,
+        status: 502,
         body: {
-          reply: buildDeterministicFallbackReply(cleanMessage, analysis),
-          suggestedActions: analysis.suggestedActions,
-          source: 'fallback_empty',
+          error: 'Gemini returned an empty response.',
+          source: 'gemini_empty',
         },
       };
     }
 
-    // Extra safety check: if reply mentions unavailable item, never leak alternatives
+    // Strict Rule 4 guard if Gemini responded about an out-of-stock item with extra text
     const hasOnlyUnavailableMatches =
       analysis.quotes.length > 0 && analysis.quotes.every((q) => !q.available);
     const finalReply = hasOnlyUnavailableMatches ? UNAVAILABLE_REPLY : rawReply;
 
-    // Suppress suggestedActions if Gemini rejected an off-topic question
-    const isRejection =
-      /only (?:assist|help|answer) with kamadhenu|unrelated|only kamadhenu/i.test(finalReply);
+    // Suppress Add-to-Cart pills if Gemini rejected an off-topic question or said unavailable
+    const isRejectionOrUnavailable =
+      /not available in kamadhenu|only (?:assist|help|answer) with kamadhenu|unrelated|only kamadhenu/i.test(
+        finalReply
+      );
 
     return {
       status: 200,
       body: {
         reply: finalReply,
-        suggestedActions: isRejection ? [] : analysis.suggestedActions,
+        suggestedActions: isRejectionOrUnavailable ? [] : analysis.suggestedActions,
         source: 'gemini',
-        model,
+        model: data?.modelVersion || model,
       },
     };
   } catch (err) {
     console.error('Gemini request failed:', err.message);
     return {
-      status: 200,
+      status: 502,
       body: {
-        reply: buildDeterministicFallbackReply(cleanMessage, analysis),
-        suggestedActions: analysis.suggestedActions,
-        source: 'fallback_on_network_error',
+        error: `Could not reach Gemini AI (${err.message}).`,
+        source: 'gemini_network_error',
       },
     };
   }

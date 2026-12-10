@@ -368,17 +368,6 @@ export function analyzeUserQuery(message, cartState = {}) {
   const matchedItems = findMentionedItems(message);
   const quantities = parseRequestedQuantities(message);
 
-  // Rule 4 strict check: unavailable item -> exact single sentence, no alternatives
-  if (detectUnavailableProductQuery(message, matchedItems)) {
-    return {
-      shortCircuitReply: UNAVAILABLE_REPLY,
-      matchedItems,
-      quantities,
-      quotes: [],
-      suggestedActions: [],
-    };
-  }
-
   const quotes = [];
   const suggestedActions = [];
 
@@ -452,7 +441,6 @@ export function analyzeUserQuery(message, cartState = {}) {
       : null;
 
   return {
-    shortCircuitReply: null,
     matchedItems,
     quantities,
     quotes,
