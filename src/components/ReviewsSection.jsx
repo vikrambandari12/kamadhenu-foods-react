@@ -89,7 +89,7 @@ export default function ReviewsSection() {
   const activeStars = hoverRating || rating;
 
   return (
-    <section id="customer-reviews" className="max-w-6xl mx-auto px-4 mt-16">
+    <section id="customer-reviews" className="w-full max-w-6xl mx-auto px-3 sm:px-4 mt-10 sm:mt-16">
       {/* Section Header */}
       <div className="text-center space-y-2 mb-8">
         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-goldLight text-xs font-bold uppercase tracking-wider">

@@ -45,7 +45,7 @@ function renderInlineBold(text) {
 function FormattedMessage({ text }) {
   const lines = String(text || '').split('\n');
   return (
-    <div className="space-y-1.5 leading-relaxed">
+    <div className="space-y-1.5 leading-relaxed break-words">
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} className="h-1" />;
@@ -54,7 +54,7 @@ function FormattedMessage({ text }) {
         return (
           <div key={i} className={isBullet ? 'flex items-start gap-1.5 pl-1' : ''}>
             {isBullet && <span className="text-brand-gold mt-0.5 shrink-0">•</span>}
-            <span>{renderInlineBold(content)}</span>
+            <span className="min-w-0">{renderInlineBold(content)}</span>
           </div>
         );
       })}
@@ -81,6 +81,16 @@ export default function ChatWidget() {
   const [addedActionKeys, setAddedActionKeys] = useState({});
   const scrollEndRef = useRef(null);
   const inputRef = useRef(null);
+
+  // Lock background page scroll while AI chat sheet is open
+  useEffect(() => {
+    if (!isChatOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [isChatOpen]);
 
   useEffect(() => {
     if (isChatOpen) {
@@ -186,81 +196,87 @@ export default function ChatWidget() {
     setAddedActionKeys({});
   };
 
-  // Avoid overlapping mobile FloatingCartButton: sit opposite WhatsApp pill when cart is empty, or above full-width Cart pill when cart has items
-  const mobileBottomOffset = totalItemsCount > 0 ? 'bottom-[88px]' : 'bottom-4';
-
   return (
     <>
-      {/* Floating AI Assistant Launcher */}
+      {/* Desktop / Tablet Floating AI Launcher (Mobile uses Unified Bottom Dock + Header Ask AI) */}
       {!isChatOpen && !isCartOpen && (
         <button
+          type="button"
           onClick={() => setIsChatOpen(true)}
           aria-label="Open Kamadhenu AI Assistant"
-          className={`fixed ${mobileBottomOffset} md:bottom-6 right-4 md:right-6 z-40 group flex items-center gap-2.5 px-4 py-3 min-h-[46px] rounded-full bg-gradient-to-r from-[#2d1200] via-[#4a1d00] to-[#2d1200] border border-brand-gold text-brand-goldLight shadow-gold-glow-lg animate-glow-pulse hover:scale-105 active:scale-95 transition-all duration-300`}
+          className="hidden md:flex fixed bottom-6 right-6 z-40 group items-center gap-2.5 px-4 py-3 min-h-[48px] rounded-full bg-gradient-to-r from-[#2d1200] via-[#4a1d00] to-[#2d1200] border border-brand-gold text-brand-goldLight shadow-gold-glow-lg animate-glow-pulse hover:scale-105 active:scale-95 transition-all duration-300"
         >
           <span className="relative flex items-center justify-center w-7 h-7 rounded-full bg-gradient-to-br from-brand-gold to-amber-500 text-brand-dark shadow-md">
             <Sparkles className="w-4 h-4 transition-transform duration-300 group-hover:rotate-12" />
             <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 ring-2 ring-[#2d1200]" />
           </span>
           <div className="text-left leading-tight pr-0.5">
-            <span className="block text-xs sm:text-sm font-extrabold tracking-wide text-brand-cream">
+            <span className="block text-sm font-extrabold tracking-wide text-brand-cream">
               Kamadhenu AI
             </span>
-            <span className="hidden sm:block text-[10px] text-brand-goldLight/90 font-medium">
+            <span className="block text-[10px] text-brand-goldLight/90 font-medium">
               Ask prices & stock
             </span>
           </div>
         </button>
       )}
 
-      {/* Interactive Chat Panel */}
+      {/* Interactive Chat Sheet (Native Mobile Bottom Sheet / Desktop Glass Drawer) */}
       {isChatOpen && (
         <div
-          className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 flex items-end sm:items-stretch justify-center sm:justify-end p-2 sm:p-0 pointer-events-none"
+          className="fixed inset-0 sm:inset-auto sm:bottom-6 sm:right-6 z-50 flex items-end sm:items-stretch justify-center sm:justify-end overflow-hidden"
           role="dialog"
+          aria-modal="true"
           aria-label="Kamadhenu AI Assistant"
         >
-          {/* Mobile backdrop */}
+          {/* Backdrop */}
           <div
             onClick={() => setIsChatOpen(false)}
-            className="fixed inset-0 bg-black/60 backdrop-blur-[2px] sm:hidden pointer-events-auto"
+            className="fixed inset-0 bg-black/75 backdrop-blur-sm sm:hidden"
           />
 
-          <div className="relative pointer-events-auto w-full sm:w-[410px] max-w-md h-[84dvh] sm:h-[600px] max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100dvh-3rem)] flex flex-col rounded-3xl bg-gradient-to-b from-[#2b1001]/95 via-[#1d0a00]/98 to-[#140600] backdrop-blur-xl border border-brand-gold/50 shadow-[0_20px_60px_rgba(0,0,0,0.8)] overflow-hidden animate-panel-in">
+          <div className="relative w-full sm:w-[410px] sm:max-w-[calc(100vw-3rem)] h-[92dvh] sm:h-[600px] sm:max-h-[calc(100dvh-3rem)] flex flex-col rounded-t-3xl sm:rounded-3xl bg-gradient-to-b from-[#2b1001]/98 via-[#1d0a00]/98 to-[#140600] backdrop-blur-xl border-t sm:border border-brand-gold/50 shadow-[0_20px_60px_rgba(0,0,0,0.85)] overflow-hidden overscroll-contain animate-sheet-up sm:animate-panel-in">
+            {/* Mobile Sheet Grabber */}
+            <div className="sm:hidden flex justify-center pt-2.5 pb-1 shrink-0 bg-[#3a1600]">
+              <div className="w-10 h-1 rounded-full bg-brand-gold/40" />
+            </div>
+
             {/* Chat Header */}
-            <div className="px-4 py-3.5 bg-gradient-to-r from-[#3a1600] via-[#2b1001] to-[#3a1600] border-b border-brand-gold/30 flex items-center justify-between shrink-0">
-              <div className="flex items-center gap-3">
-                <div className="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-gold via-amber-500 to-amber-700 flex items-center justify-center text-brand-dark shadow-gold-glow">
+            <div className="px-4 py-3 bg-gradient-to-r from-[#3a1600] via-[#2b1001] to-[#3a1600] border-b border-brand-gold/30 flex items-center justify-between gap-2 shrink-0">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <div className="relative w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-gold via-amber-500 to-amber-700 flex items-center justify-center text-brand-dark shadow-gold-glow shrink-0">
                   <Bot className="w-5 h-5" />
                   <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#2b1001]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="flex items-center gap-1.5">
-                    <h2 className="font-playfair text-base font-bold text-brand-goldLight">
+                    <h2 className="font-playfair text-base font-bold text-brand-goldLight truncate">
                       Kamadhenu AI
                     </h2>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-goldLight font-bold">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-brand-gold/20 border border-brand-gold/40 text-brand-goldLight font-bold shrink-0">
                       Live
                     </span>
                   </div>
-                  <p className="text-[11px] text-brand-cream/70">
+                  <p className="text-[11px] text-brand-cream/75 truncate">
                     Powered by Gemini AI • Live Stock & Prices
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <button
+                  type="button"
                   onClick={handleReset}
-                  className="w-9 h-9 rounded-xl bg-brand-card/70 hover:bg-brand-card text-brand-cream/80 hover:text-brand-goldLight flex items-center justify-center transition"
+                  className="w-9 h-9 rounded-xl bg-brand-card/70 hover:bg-brand-card text-brand-cream/80 hover:text-brand-goldLight flex items-center justify-center transition active:scale-95"
                   title="Reset chat"
                   aria-label="Reset chat"
                 >
                   <RotateCcw className="w-4 h-4" />
                 </button>
                 <button
+                  type="button"
                   onClick={() => setIsChatOpen(false)}
-                  className="w-9 h-9 rounded-xl bg-brand-card/70 hover:bg-brand-card text-brand-cream/80 hover:text-white flex items-center justify-center transition"
+                  className="w-9 h-9 rounded-xl bg-brand-card/70 hover:bg-brand-card text-brand-cream/80 hover:text-white flex items-center justify-center transition active:scale-95"
                   title="Close chat"
                   aria-label="Close chat"
                 >
@@ -270,13 +286,14 @@ export default function ChatWidget() {
             </div>
 
             {/* Quick Suggestion Chips */}
-            <div className="px-3.5 py-2.5 bg-[#1b0900]/80 border-b border-brand-border/40 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
+            <div className="px-3.5 py-2.5 bg-[#1b0900]/85 border-b border-brand-border/40 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
               {QUICK_PROMPTS.map((prompt) => (
                 <button
                   key={prompt}
+                  type="button"
                   disabled={isLoading}
                   onClick={() => sendMessage(prompt)}
-                  className="shrink-0 px-3 py-1.5 rounded-full bg-brand-card/80 hover:bg-brand-gold hover:text-brand-dark border border-brand-gold/30 text-[11px] font-semibold text-brand-goldLight transition active:scale-95 disabled:opacity-50"
+                  className="shrink-0 px-3 py-1.5 min-h-[34px] rounded-full bg-brand-card/80 hover:bg-brand-gold hover:text-brand-dark border border-brand-gold/30 text-[11px] font-semibold text-brand-goldLight transition active:scale-95 disabled:opacity-50"
                 >
                   {prompt}
                 </button>
@@ -284,7 +301,7 @@ export default function ChatWidget() {
             </div>
 
             {/* Message Feed */}
-            <div className="flex-1 overflow-y-auto px-3.5 py-4 space-y-3.5">
+            <div className="flex-1 overflow-y-auto overflow-x-hidden px-3.5 py-4 space-y-3.5">
               {messages.map((msg) => {
                 const isUser = msg.role === 'user';
                 return (
@@ -295,7 +312,7 @@ export default function ChatWidget() {
                     } animate-bubble-in`}
                   >
                     <div
-                      className={`flex items-end gap-2 max-w-[88%] ${
+                      className={`flex items-end gap-2 max-w-[90%] ${
                         isUser ? 'flex-row-reverse' : 'flex-row'
                       }`}
                     >
@@ -306,7 +323,7 @@ export default function ChatWidget() {
                       )}
 
                       <div
-                        className={`px-3.5 py-2.5 rounded-2xl text-xs sm:text-[13px] shadow-md ${
+                        className={`min-w-0 px-3.5 py-2.5 rounded-2xl text-xs sm:text-[13px] shadow-md ${
                           isUser
                             ? 'bg-gradient-to-br from-brand-gold to-amber-600 text-brand-dark font-semibold rounded-br-sm'
                             : 'bg-brand-card/85 border border-brand-gold/25 text-brand-cream rounded-bl-sm'
@@ -315,14 +332,14 @@ export default function ChatWidget() {
                         <FormattedMessage text={msg.text} />
                         {!isUser && msg.source === 'gemini' && (
                           <div className="mt-1.5 pt-1 border-t border-brand-border/30 flex items-center gap-1 text-[10px] text-brand-muted">
-                            <Sparkles className="w-2.5 h-2.5 text-brand-gold" />
+                            <Sparkles className="w-2.5 h-2.5 text-brand-gold shrink-0" />
                             <span>Gemini AI{msg.model ? ` (${msg.model})` : ''}</span>
                           </div>
                         )}
                       </div>
                     </div>
 
-                    {/* Interactive Cart Action Buttons for verified available items */}
+                    {/* Interactive Cart Action Buttons */}
                     {!isUser &&
                       Array.isArray(msg.suggestedActions) &&
                       msg.suggestedActions.length > 0 && (
@@ -332,8 +349,9 @@ export default function ChatWidget() {
                             return (
                               <button
                                 key={`${msg.id}-act-${idx}`}
+                                type="button"
                                 onClick={() => handleActionAddToCart(action, msg.id, idx)}
-                                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-bold transition active:scale-95 shadow-sm ${
+                                className={`inline-flex items-center gap-1.5 px-3 py-2 min-h-[36px] rounded-xl text-[11px] font-bold transition active:scale-95 shadow-sm ${
                                   isAdded
                                     ? 'bg-emerald-600 text-white'
                                     : 'bg-brand-gold/20 hover:bg-brand-gold text-brand-goldLight hover:text-brand-dark border border-brand-gold/50'
@@ -341,12 +359,12 @@ export default function ChatWidget() {
                               >
                                 {isAdded ? (
                                   <>
-                                    <Check className="w-3.5 h-3.5" />
+                                    <Check className="w-3.5 h-3.5 shrink-0" />
                                     <span>Added to Cart</span>
                                   </>
                                 ) : (
                                   <>
-                                    <Plus className="w-3.5 h-3.5" />
+                                    <Plus className="w-3.5 h-3.5 shrink-0" />
                                     <span>{action.label}</span>
                                   </>
                                 )}
@@ -356,13 +374,14 @@ export default function ChatWidget() {
 
                           {totalItemsCount > 0 && (
                             <button
+                              type="button"
                               onClick={() => {
                                 setIsChatOpen(false);
                                 setIsCartOpen(true);
                               }}
-                              className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-[11px] font-bold bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 transition"
+                              className="inline-flex items-center gap-1 px-3 py-2 min-h-[36px] rounded-xl text-[11px] font-bold bg-emerald-950/70 hover:bg-emerald-900 border border-emerald-500/40 text-emerald-300 transition active:scale-95"
                             >
-                              <ShoppingBag className="w-3 h-3" />
+                              <ShoppingBag className="w-3 h-3 shrink-0" />
                               <span>View Cart ({totalItemsCount})</span>
                             </button>
                           )}
@@ -420,7 +439,7 @@ export default function ChatWidget() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder="Ask e.g. 750g Besan Laddu, Lemon Pickle..."
                   disabled={isLoading}
-                  className="flex-1 min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-brand-card/90 border border-brand-border focus:border-brand-gold text-base sm:text-sm text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:ring-1 focus:ring-brand-gold transition"
+                  className="flex-1 min-w-0 min-h-[44px] px-3.5 py-2.5 rounded-2xl bg-brand-card/90 border border-brand-border focus:border-brand-gold text-base sm:text-sm text-brand-cream placeholder-brand-muted/70 focus:outline-none focus:ring-1 focus:ring-brand-gold transition"
                 />
                 <button
                   type="submit"

@@ -348,8 +348,8 @@ export function buildMenuContextSnapshot(cartState = {}) {
   const cartTotal = Number(cartState.totalAmount || 0);
   const cartSummary =
     cartItems.length > 0
-      ? `Current User Cart (${cartItems.length} line items, Total: ₹${cartTotal}, Free Sample Eligible: ${
-          cartTotal >= 499 ? 'YES' : `NO - needs ₹${499 - cartTotal} more`
+      ? `Current User Cart (${cartItems.length} line items, Total: ₹${cartTotal}, Minimum Order ₹500 & Free Sample Unlocked: ${
+          cartTotal >= 500 ? 'YES' : `NO - needs ₹${500 - cartTotal} more`
         }, Selected Sample: ${cartState.selectedSample || 'None'}):\n` +
         cartItems
           .map((c) => `  • ${c.name} (${c.variantLabel}) x ${c.quantity} = ₹${c.price * c.quantity}`)
@@ -473,8 +473,8 @@ PORTAL SERVICES & POLICIES:
 - Quality Promise: 100% pure homemade, traditional Andhra recipes, pure cold-pressed oils & desi ghee, zero artificial preservatives, zero palm oil, zero artificial colors, freshly made on order, spill-proof food-grade vacuum-sealed packaging.
 - Shipping & Delivery: Orders shipped across Telangana, Andhra Pradesh, and all Indian metro hubs; international travel packaging available on request.
 - Bulk & Event Orders: Accepted for Weddings, Gruhapravesam, Birthdays, and Festivals with custom festive packaging (via WhatsApp or phone ${DISPLAY_PHONE}).
-- Ordering Flow: Add items & pack sizes to the Cart on the website (with optional Name, Street Address, Pincode) and tap "Order on WhatsApp", or order a single item directly via WhatsApp.
-- Free Taste Sample Offer: Complimentary Free 50g Tasting Sample on every order of ₹499 or above. Choices:
+- Ordering Flow: Minimum order value is ₹500+ (customers can mix & combine any 2, 3, or more items to reach ₹500+). Add items & pack sizes to the Cart on the website (with optional Name, Street Address, Pincode) and tap "Order on WhatsApp".
+- Free Taste Sample Offer: Once the order reaches ₹500+, a Free 50g Tasting Sample is revealed and selectable inside the Cart (1 complimentary sample at ₹0). Only reveal the sample choices when the user's cart/order total is ₹500+; if under ₹500, explain that minimum order is ₹500+ (combine 2–3 items) and the free sample options will unlock & reveal once ₹500+ is reached. Sample Choices (when ₹500+):
 ${sampleLines}
 
 LIVE KAMADHENU PRODUCT CATALOG:
@@ -490,9 +490,9 @@ ${
     ? `VERIFIED REAL-TIME QUANTITY & PRICE CALCULATIONS FOR THIS QUERY:\n${analysis.quoteSummary}${
         analysis.combinedTotal !== null
           ? `\n* Combined Total for all available quoted items: ₹${analysis.combinedTotal} (${
-              analysis.combinedTotal >= 499
-                ? 'Qualifies for a Free 50g Tasting Sample!'
-                : `Add ₹${499 - analysis.combinedTotal} more to unlock a Free 50g Tasting Sample.`
+              analysis.combinedTotal >= 500
+                ? 'Meets ₹500+ minimum order and unlocks a Free 50g Tasting Sample!'
+                : `Add ₹${500 - analysis.combinedTotal} more (combine 2–3 items) to meet the ₹500+ minimum order and reveal a Free 50g Tasting Sample.`
             })`
           : ''
       }`
@@ -534,12 +534,11 @@ export function buildDeterministicFallbackReply(message, analysis) {
   }
 
   if (/\b(hi|hello|hey|namaste)\b/i.test(norm)) {
-    return `Namaste! 🙏 Welcome to **Kamadhenu Foods**. Ask me about any of our homemade Sweets, Snacks, Pickles, or Podis — including live stock, exact prices for 250g / 500g / half kg / 750g / 1kg, free 50g taste samples (on orders ₹499+), or delivery details!`;
+    return `Namaste! 🙏 Welcome to **Kamadhenu Foods**. Ask me about any of our homemade Sweets, Snacks, Pickles, or Podis — including live stock, exact prices for 250g / 500g / half kg / 750g / 1kg, our ₹500+ minimum order & free 50g taste sample offer, or delivery details!`;
   }
 
   if (/\b(free sample|sample|taste pack|50g)\b/i.test(norm)) {
-    const list = FREE_SAMPLES.map((s) => `• ${s.name} (${s.weight})`).join('\n');
-    return `Orders of **₹499 or more** unlock a **Free 50g Tasting Sample** of your choice inside the Cart:\n${list}`;
+    return `Minimum order is **₹500+** (you can mix & add any 2–3 items). Once your cart reaches **₹500+**, our **Free 50g Tasting Sample** options are revealed inside the Cart for you to pick 1 free sample!`;
   }
 
   if (/\b(contact|phone|whatsapp|call|number|bulk|delivery|shipping)\b/i.test(norm)) {

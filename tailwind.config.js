@@ -39,8 +39,12 @@ export default {
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
         },
         panelIn: {
-          '0%': { opacity: '0', transform: 'translateY(18px) scale(0.95)' },
+          '0%': { opacity: '0', transform: 'translateY(18px) scale(0.97)' },
           '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        sheetSlideUp: {
+          '0%': { opacity: '0', transform: 'translateY(100%)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
         },
         typingBounce: {
           '0%, 80%, 100%': { transform: 'translateY(0)', opacity: '0.4' },
@@ -58,6 +62,7 @@ export default {
       animation: {
         'bubble-in': 'bubbleIn 0.26s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         'panel-in': 'panelIn 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        'sheet-up': 'sheetSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards',
         'typing-dot': 'typingBounce 1.2s infinite ease-in-out',
         'shimmer': 'shimmer 2s infinite linear',
         'glow-pulse': 'glowPulse 2.6s infinite ease-in-out',

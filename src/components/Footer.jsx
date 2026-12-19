@@ -4,10 +4,10 @@ import { DISPLAY_PHONE, PHONE_NUMBER } from '../data/menuData';
 
 export default function Footer() {
   return (
-    <footer className="mt-20 border-t-2 border-brand-gold/40 bg-gradient-to-b from-[#200b00] to-[#120500] text-brand-cream/80 pt-12 pb-24 md:pb-12">
+    <footer className="w-full mt-12 sm:mt-20 border-t-2 border-brand-gold/40 bg-gradient-to-b from-[#200b00] to-[#120500] text-brand-cream/80 pt-10 sm:pt-12 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-12">
       {/* Bulk Orders Callout */}
-      <div className="max-w-4xl mx-auto px-4 text-center mb-10">
-        <div className="p-6 rounded-3xl bg-gradient-to-r from-brand-card via-amber-950/80 to-brand-card border border-brand-gold/50 shadow-gold-glow">
+      <div className="max-w-4xl mx-auto px-3 sm:px-4 text-center mb-10">
+        <div className="p-5 sm:p-6 rounded-3xl bg-gradient-to-r from-brand-card via-amber-950/80 to-brand-card border border-brand-gold/50 shadow-gold-glow">
           <div className="w-12 h-12 mx-auto rounded-full bg-brand-gold/20 flex items-center justify-center text-brand-gold mb-3">
             <Package className="w-6 h-6" />
           </div>

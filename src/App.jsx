@@ -46,7 +46,7 @@ function MenuApp() {
   const shouldGroup = activeCategory === 'all' && !searchQuery.trim() && !vegOnly;
 
   return (
-    <div className="min-h-[100dvh] bg-brand-bg text-brand-cream flex flex-col">
+    <div className="min-h-[100dvh] w-full max-w-full overflow-x-clip bg-brand-bg text-brand-cream flex flex-col">
       <Header />
       <TrustBar />
       <FreeSampleBanner />
@@ -61,9 +61,9 @@ function MenuApp() {
         totalResults={filteredItems.length}
       />
 
-      <main className="max-w-6xl mx-auto px-4 mt-6 flex-1 w-full">
+      <main className="max-w-6xl mx-auto px-3 sm:px-4 mt-5 sm:mt-6 flex-1 w-full">
         {filteredItems.length === 0 ? (
-          <div className="text-center py-16 bg-brand-card/40 rounded-3xl border border-brand-border/60 p-8 mt-6">
+          <div className="text-center py-14 bg-brand-card/40 rounded-3xl border border-brand-border/60 p-6 sm:p-8 mt-4">
             <div className="text-4xl mb-3">🔍</div>
             <h3 className="font-playfair text-xl font-bold text-brand-goldLight">
               No matching delicacies found
@@ -77,29 +77,29 @@ function MenuApp() {
                 setActiveCategory('all');
                 setVegOnly(false);
               }}
-              className="mt-4 px-4 py-2 rounded-xl bg-brand-gold text-brand-dark font-bold text-xs"
+              className="mt-4 px-5 py-2.5 min-h-[44px] rounded-xl bg-brand-gold text-brand-dark font-bold text-xs active:scale-95 transition"
             >
               Reset All Filters
             </button>
           </div>
         ) : shouldGroup ? (
-          <div className="space-y-12">
+          <div className="space-y-8 sm:space-y-12">
             {CATEGORIES.filter((c) => c.id !== 'all').map((category) => {
               const items = filteredItems.filter((i) => i.category === category.id);
               if (items.length === 0) return null;
 
               return (
-                <section key={category.id} className="space-y-4">
-                  <div className="flex items-center gap-3 border-b border-brand-border/60 pb-3">
-                    <h2 className="font-playfair text-2xl font-bold text-brand-goldLight tracking-wide">
+                <section key={category.id} className="space-y-3 sm:space-y-4">
+                  <div className="flex items-center justify-between gap-3 border-b border-brand-border/60 pb-2.5">
+                    <h2 className="font-playfair text-xl sm:text-2xl font-bold text-brand-goldLight tracking-wide">
                       {category.label}
                     </h2>
-                    <span className="text-xs bg-brand-card border border-brand-border px-2.5 py-0.5 rounded-full text-brand-muted font-bold">
+                    <span className="text-[11px] bg-brand-card border border-brand-border px-2.5 py-0.5 rounded-full text-brand-muted font-bold shrink-0">
                       {items.length} {items.length === 1 ? 'item' : 'items'}
                     </span>
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
                     {items.map((item) => (
                       <MenuCard key={item.id} item={item} />
                     ))}
@@ -109,7 +109,7 @@ function MenuApp() {
             })}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-5">
             {filteredItems.map((item) => (
               <MenuCard key={item.id} item={item} />
             ))}

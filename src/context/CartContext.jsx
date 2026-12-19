@@ -108,7 +108,7 @@ export function CartProvider({ children }) {
 
   const totalItemsCount = cart.reduce((sum, item) => sum + item.quantity, 0);
 
-  const isEligibleForFreeSample = totalAmount >= 499;
+  const isEligibleForFreeSample = totalAmount >= 500;
 
   const generateWhatsAppUrl = () => {
     if (cart.length === 0) return `https://wa.me/${PHONE_NUMBER}`;
