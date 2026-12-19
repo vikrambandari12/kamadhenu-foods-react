@@ -18,6 +18,7 @@ const ITEM_ALIASES = {
   'murmura-laddu': ['murmura laddu', 'mumura laddu', 'murmura', 'maramarala laddu', 'puffed rice laddu'],
   'shankarpali': ['shankarpali', 'shakkarpara', 'shankar pali'],
   'murukkulu': ['murukkulu', 'murkulu', 'chakralu', 'jantikalu'],
+  'homemade-mixture': ['homemade mixture', 'mixture', 'kara mixture'],
   'namakpara': ['namakpara', 'namak para'],
   'appalu': ['chekkalu', 'appalu', 'rice crackers'],
   'sev-namkeen': ['sev namkeen', 'sev'],
@@ -41,7 +42,7 @@ const KNOWN_UNAVAILABLE_FOOD_WORDS = [
   'garlic pickle', 'ginger pickle', 'allam pickle', 'kaju katli', 'kaju barfi', 'gulab jamun',
   'rasgulla', 'mysore pak', 'jalebi', 'peda', 'barfi', 'halwa', 'pootharekulu', 'ariselu',
   'bobbatlu', 'gavvalu', 'sunnundalu', 'kobbari laddu', 'rava laddu', 'motichoor',
-  'samosa', 'kachori', 'mixture', 'boondi mixture', 'chivda', 'pakodi', 'chakodi',
+  'samosa', 'kachori', 'boondi mixture', 'chivda', 'pakodi', 'chakodi',
   'idli podi', 'sambar podi', 'rasam podi', 'kandi podi', 'paruppu podi', 'munagaku podi',
   'paneer', 'biryani', 'pizza', 'burger', 'cake', 'chocolate', 'cookie', 'cookies',
 ];
