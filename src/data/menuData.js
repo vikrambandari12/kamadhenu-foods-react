@@ -231,9 +231,9 @@ export const MENU_ITEMS = [
     reviewsCount: 145,
     badge: "Spicy",
     variants: [
-      { label: "250g", price: 135 },
-      { label: "500g", price: 260 },
-      { label: "1 kg", price: 500 },
+      { label: "250g", price: 110 },
+      { label: "500g", price: 220 },
+      { label: "1 kg", price: 400 },
     ],
   },
 
